@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Guide de l'IA — دليل الذكاء الاصطناعي</title>
+<meta name="description" content="Guide interactif bilingue (français / arabe) sur l'intelligence artificielle : histoire, conseiller de projet et exemple de marché.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================
+     Design Tokens & Themes
+  ========================= */
+  :root {
+    --paper: #f3ede2;
+    --surface: #fbf8f2;
+    --surface-2: #f7f1e6;
+    --ink: #16213a;
+    --muted: #5b6478;
+    --teal: #0e6e6b;
+    --teal-soft: rgba(14, 110, 107, 0.11);
+    --saffron: #e3a52b;
+    --saffron-soft: rgba(227, 165, 43, 0.18);
+    --line: #d9cfbd;
+    --night: #14233f;
+    --night-glass: rgba(20, 35, 63, 0.92);
+    --danger: #b5453b;
+    --shadow-sm: 0 4px 14px rgba(20, 35, 63, 0.06);
+    --shadow-md: 0 12px 30px rgba(20, 35, 63, 0.09);
+    --shadow-lg: 0 20px 44px rgba(20, 35, 63, 0.14);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Fraunces', Georgia, serif;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --paper: #0f1728;
+    --surface: #17233a;
+    --surface-2: #1e2d48;
+    --ink: #eef2f9;
+    --muted: #a6b2c9;
+    --teal: #5fc7c2;
+    --teal-soft: rgba(95, 199, 194, 0.14);
+    --saffron: #f2c35b;
+    --saffron-soft: rgba(242, 195, 91, 0.18);
+    --line: #2a3a58;
+    --night: #0b1322;
+    --night-glass: rgba(11, 19, 34, 0.92);
+    --danger: #f08378;
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.42);
+    color-scheme: dark;
+  }
+
+  /* Arabic Typography Override */
+  html[lang="ar"] {
+    --font-sans: 'Cairo', 'Inter', system-ui, sans-serif;
+    --font-display: 'Cairo', 'Fraunces', sans-serif;
+  }
+
+  /* =========================
+     Base Reset & Layout
+  ========================= */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-padding-top: 90px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    font-size: 16px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3 {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  a { color: inherit; }
+  button, input, textarea, select { font-family: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--saffron);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* =========================
+     Sticky Glass Header
+  ========================= */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--night-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #eef1f7;
+    padding: 12px 5%;
+    border-bottom: 3px solid var(--saffron);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+  }
+
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--saffron);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+  }
+
+  .brand-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--saffron), #d9821f);
+    color: #14233f;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+
+  nav a {
+    padding: 8px 13px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #d7deeb;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+
+  nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  nav a[aria-current="page"] {
+    background: var(--saffron);
+    color: #14233f;
+    font-weight: 700;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #d7deeb;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--saffron);
+    color: #14233f;
+  }
+
+  .theme-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8e3a8;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .theme-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: rotate(15deg);
+  }
+
+  /* =========================
+     Main & Page Transitions
+  ========================= */
+  main {
+    flex: 1;
+    width: 100%;
+  }
+
+  .page {
+    display: none;
+    padding: 48px 5% 78px;
+    animation: pageIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--teal-soft);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .page h1 {
+    font-size: clamp(30px, 4.5vw, 46px);
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .page h2 {
+    font-size: clamp(23px, 3vw, 30px);
+    margin: 46px 0 16px;
+  }
+
+  .page h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .lead {
+    font-size: clamp(16px, 2vw, 18.5px);
+    color: var(--muted);
+    max-width: 740px;
+  }
+
+  /* =========================
+     Buttons
+  ========================= */
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn.solid {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn.solid:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  .btn.teal {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  .btn.teal:hover {
+    filter: brightness(1.08);
+  }
+
+  /* =========================
+     Home Hero & Cards
+  ========================= */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+    padding: 10px 0 18px;
+  }
+
+  .hero-art {
+    background: radial-gradient(circle at 25% 20%, #203763, var(--night) 70%);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle, rgba(227, 165, 43, 0.12), transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero-art svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .node-pulse {
+    animation: pulseNode 2.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .node-pulse-delay {
+    animation: pulseNode 2.8s ease-in-out 1.2s infinite;
+  }
+
+  @keyframes pulseNode {
+    0%, 100% { opacity: 0.88; filter: drop-shadow(0 0 0px transparent); }
+    50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(95, 199, 194, 0.85)); }
+  }
+
+  .signal-line {
+    stroke-dasharray: 6 6;
+    animation: dashFlow 9s linear infinite;
+  }
+
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -120; }
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 38px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px 22px 8px 22px;
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--teal);
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .card h3 { color: var(--teal); }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* =========================
+     RTL-Aware Timeline
+  ========================= */
+  .timeline {
+    margin-top: 30px;
+    padding-inline-start: 30px;
+    border-inline-start: 3px solid var(--teal);
+    display: grid;
+    gap: 20px;
+  }
+
+  .tl {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tl:hover {
+    transform: translateX(4px);
+    border-color: var(--saffron);
+  }
+
+  html[dir="rtl"] .tl:hover {
+    transform: translateX(-4px);
+  }
+
+  .tl::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -40px;
+    top: 24px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--saffron);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--teal);
+  }
+
+  .tl b {
+    display: inline-block;
+    font-family: var(--font-display);
+    color: var(--teal);
+    font-size: 18px;
+    background: var(--teal-soft);
+    padding: 2px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .tl p {
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+
+  /* =========================
+     Project Advisor
+  ========================= */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .advisor-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 24px;
+    margin: 28px 0;
+    align-items: stretch;
+  }
+
+  .advisor-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bot-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--night);
+    color: var(--saffron);
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .advisor-head strong { font-size: 17px; display: block; }
+  .advisor-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+  .online-dot {
+    margin-inline-start: auto;
+    background: rgba(35, 134, 110, 0.14);
+    color: #1f8a6e;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .advisor-panel label {
+    display: block;
+    font-weight: 700;
+    font-size: 14.5px;
+    margin: 14px 0 7px;
+  }
+
+  .advisor-panel textarea,
+  .advisor-panel input,
+  input[type="search"],
+  input[type="number"] {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .advisor-panel textarea:focus,
+  .advisor-panel input:focus,
+  input[type="search"]:focus,
+  input[type="number"]:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px var(--teal-soft);
+  }
+
+  .advisor-panel textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+  }
+
+  .advisor-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 14px;
+  }
+
+  .advisor-welcome {
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(155deg, #1b2f55, var(--night));
+    color: #eef1f7;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .welcome-icon { font-size: 36px; margin-bottom: 6px; }
+  .advisor-welcome h2 { font-size: 22px; color: var(--saffron); margin: 4px 0 14px; }
+  .advisor-welcome ol { padding-inline-start: 20px; }
+  .advisor-welcome li { padding: 6px 0; font-size: 14.5px; line-height: 1.55; color: #e2e8f5; }
+  .advisor-welcome .disclaimer {
+    margin-top: 20px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    color: #cfd8ea;
+    border-inline-start: 3px solid var(--saffron);
+  }
+
+  .project-answer {
+    display: none;
+    margin: 26px 0;
+    padding: 28px;
+    border: 2px solid var(--teal);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    animation: pageIn 0.3s ease;
+  }
+
+  .project-answer.visible { display: block; }
+  .project-answer h2 { margin: 10px 0 10px; font-size: 26px; }
+  .project-answer h3 { margin: 22px 0 8px; color: var(--teal); font-size: 18px; }
+  .project-answer ul { padding-inline-start: 20px; }
+  .project-answer li { margin: 6px 0; color: var(--ink); }
+
+  .answer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 16px;
+  }
+
+  .meta-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .answer-tag {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 5px 13px;
+    background: var(--teal-soft);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .answer-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .answer-box h3 { margin-top: 0; }
+
+  /* 6 Idea Cards */
+  .ideas-section { margin: 54px 0 12px; }
+
+  .project-ideas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .idea-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  }
+
+  .idea-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--saffron);
+  }
+
+  .idea-img-wrap {
+    overflow: hidden;
+    height: 180px;
+    background: var(--surface-2);
+    position: relative;
+  }
+
+  .idea-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+
+  .idea-card:hover .idea-photo {
+    transform: scale(1.06);
+  }
+
+  .idea-emoji-badge {
+    position: absolute;
+    bottom: 10px;
+    inset-inline-start: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .idea-content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .idea-content h3 { margin: 2px 0 6px; font-size: 18.5px; }
+  .idea-content p { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; flex: 1; }
+
+  .idea-use {
+    margin-top: auto;
+    width: 100%;
+    border: 1.5px solid var(--teal);
+    background: transparent;
+    color: var(--teal);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .idea-use:hover {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  /* =========================
+     Market Example
+  ========================= */
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .prod {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .prod:hover:not(.off) {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--teal);
+  }
+
+  .prod-visual {
+    width: 100%;
+    height: 106px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 54px;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prod-visual.veg-bg {
+    background: linear-gradient(135deg, rgba(14, 110, 107, 0.12), rgba(227, 165, 43, 0.10));
+  }
+
+  .prod-visual.fruit-bg {
+    background: linear-gradient(135deg, rgba(227, 165, 43, 0.16), rgba(210, 90, 70, 0.12));
+  }
+
+  .prod h3 { font-size: 16px; margin: 4px 0 4px; }
+  .prod .pr { color: var(--teal); font-weight: 700; font-size: 14.5px; }
+
+  .prod.off { opacity: 0.62; }
+  .prod.off .pr { color: var(--danger); }
+
+  .out-badge {
+    position: absolute;
+    top: 8px;
+    inset-inline-end: 8px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+  }
+
+  th, td {
+    padding: 13px 16px;
+    text-align: start;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+
+  th {
+    background: var(--night);
+    color: #eef1f7;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .inline {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .answer {
+    font-weight: 700;
+    color: var(--teal);
+    margin-top: 14px;
+    min-height: 1.5em;
+    font-size: 15.5px;
+  }
+
+  .receipt-box {
+    display: none;
+    margin-top: 16px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px dashed var(--teal);
+  }
+
+  .receipt-box.show { display: block; }
+  .receipt-total { font-size: 20px; font-weight: 800; color: var(--teal); margin-top: 10px; }
+  .receipt-list { padding-inline-start: 18px; color: var(--ink); font-size: 14.5px; margin-top: 6px; }
+
+  /* =========================
+     Footer
+  ========================= */
+  footer {
+    background: var(--night);
+    color: #c4ccdb;
+    text-align: center;
+    padding: 28px 6%;
+    font-size: 14.5px;
+    border-top: 3px solid var(--saffron);
+  }
+
+  footer strong { color: var(--saffron); font-size: 16px; }
+
+  /* =========================
+     Responsive Adjustments
+  ========================= */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 30px; }
+    .advisor-layout { grid-template-columns: 1fr; }
+    .project-ideas { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 34px 5% 60px; }
+    .advisor-fields { grid-template-columns: 1fr; }
+    .project-ideas { grid-template-columns: 1fr; }
+    .inline { grid-template-columns: 1fr; }
+    .header-inner { justify-content: center; }
+    nav { justify-content: center; width: 100%; }
+    nav a { padding: 7px 10px; font-size: 13.5px; }
+    .prod-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#home">
+      <span class="brand-badge">✦</span>
+      <span id="brand-text">Guide de l'IA</span>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <a href="#home" data-i18n="nav_home">Accueil</a>
+      <a href="#history" data-i18n="nav_history">Histoire</a>
+      <a href="#use" data-i18n="nav_use">Conseiller de projet</a>
+      <a href="#example" data-i18n="nav_example">Exemple</a>
+    </nav>
+
+    <div class="header-controls">
+      <div class="lang-toggle" role="group" aria-label="Choix de la langue / اختيار اللغة">
+        <button type="button" class="lang-btn" id="btn-fr" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" id="btn-ar" data-lang="ar">عربي</button>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Changer le thème" title="Clair / Sombre">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page" id="home" aria-label="Accueil">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <p class="kicker" data-i18n="home_kicker">Une introduction pratique à l'intelligence artificielle</p>
+          <h1 data-i18n="home_title">Comprendre l'IA et l'utiliser avec efficacité</h1>
+          <p class="lead" data-i18n="home_lead">L'intelligence artificielle (IA) vise à créer des systèmes capables d'apprendre à partir de données pour comprendre, raisonner ou générer du contenu utile au quotidien. Ce guide rassemble ses grandes étapes, un conseiller de projet interactif et un exemple concret.</p>
+          <div class="btns">
+            <a class="btn solid" href="#use" data-i18n="home_cta1">Lancer le conseiller de projet</a>
+            <a class="btn" href="#example" data-i18n="home_cta2">Tester l'exemple du marché</a>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Schéma d'un réseau de neurones">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <g stroke="#5fc7c2" stroke-width="1.6" opacity="0.65" class="signal-line">
+              <line x1="70" y1="60" x2="200" y2="45"/><line x1="70" y1="60" x2="200" y2="115"/><line x1="70" y1="60" x2="200" y2="185"/>
+              <line x1="70" y1="150" x2="200" y2="45"/><line x1="70" y1="150" x2="200" y2="115"/><line x1="70" y1="150" x2="200" y2="185"/>
+              <line x1="70" y1="240" x2="200" y2="45"/><line x1="70" y1="240" x2="200" y2="115"/><line x1="70" y1="240" x2="200" y2="185"/>
+              <line x1="200" y1="45" x2="330" y2="110"/><line x1="200" y1="115" x2="330" y2="110"/><line x1="200" y1="185" x2="330" y2="110"/>
+              <line x1="200" y1="45" x2="330" y2="200"/><line x1="200" y1="115" x2="330" y2="200"/><line x1="200" y1="185" x2="330" y2="200"/>
+            </g>
+            <g fill="#e3a52b" class="node-pulse">
+              <circle cx="70" cy="60" r="13"/><circle cx="70" cy="150" r="13"/><circle cx="70" cy="240" r="13"/>
+            </g>
+            <g fill="#5fc7c2" class="node-pulse-delay">
+              <circle cx="200" cy="45" r="13"/><circle cx="200" cy="115" r="13"/><circle cx="200" cy="185" r="13"/>
+            </g>
+            <g fill="#fbf8f2" class="node-pulse">
+              <circle cx="330" cy="110" r="13"/><circle cx="330" cy="200" r="13"/>
+            </g>
+            <g fill="#eef1f7" font-size="14" font-weight="600" text-anchor="middle" font-family="inherit">
+              <text x="70" y="286" id="svg-in">Entrées</text>
+              <text x="200" y="226" id="svg-hid">Couche cachée</text>
+              <text x="330" y="240" id="svg-out">Sorties</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3 data-i18n="card1_title">Définition</h3>
+          <p data-i18n="card1_desc">Des systèmes qui repèrent des régularités dans les données pour classer, prédire ou générer du contenu nouveau.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏳</div>
+          <h3 data-i18n="card2_title">Origines</h3>
+          <p data-i18n="card2_desc">Né de la logique et des mathématiques, le domaine s'est accéléré grâce aux données massives et au calcul moderne.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3 data-i18n="card3_title">Objectif</h3>
+          <p data-i18n="card3_desc">Savoir ce que fait l'outil, connaître ses limites, et l'utiliser pour gagner du temps tout en vérifiant les résultats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="page" id="history" aria-label="Histoire de l'IA">
+    <div class="wrap">
+      <p class="kicker" data-i18n="hist_kicker">De l'idée aux grands modèles</p>
+      <h1 data-i18n="hist_title">Histoire de l'intelligence artificielle</h1>
+      <p class="lead" data-i18n="hist_lead">Le domaine n'a pas progressé en ligne droite : il a alterné périodes d'enthousiasme et « hivers de l'IA » avant l'essor du deep learning et des modèles multimodaux.</p>
+      <div class="timeline" id="timeline-container"></div>
+    </div>
+  </section>
+
+  <!-- PROJECT ADVISOR -->
+  <section class="page" id="use" aria-label="Conseiller de projet">
+    <div class="wrap">
+      <p class="kicker" data-i18n="adv_kicker">Ton idée mérite un vrai plan</p>
+      <h1 data-i18n="adv_title">Assistant : construisons ton projet ensemble</h1>
+      <p class="lead" data-i18n="adv_lead">Décris ton idée même si elle est encore simple. Le conseiller génère une première feuille de route claire : clients cibles, offre, coûts, risques et premiers tests.</p>
+
+      <div class="advisor-layout">
+        <div class="panel advisor-panel">
+          <div class="advisor-head">
+            <div class="bot-avatar">✦</div>
+            <div>
+              <strong data-i18n="adv_bot_name">Conseiller de projet</strong>
+              <p data-i18n="adv_bot_sub">Assistant d'orientation local</p>
+            </div>
+            <span class="online-dot" data-i18n="adv_status">● Prêt</span>
+          </div>
+
+          <label for="project-idea" data-i18n="adv_lbl_idea">Quelle idée de projet veux-tu lancer ?</label>
+          <textarea id="project-idea" rows="4"></textarea>
+
+          <div class="advisor-fields">
+            <div>
+              <label for="project-budget" data-i18n="adv_lbl_budget">Budget approximatif (facultatif)</label>
+              <input id="project-budget" type="text">
+            </div>
+            <div>
+              <label for="project-place" data-i18n="adv_lbl_place">Ville / quartier (facultatif)</label>
+              <input id="project-place" type="text">
+            </div>
+          </div>
+
+          <button class="btn solid" id="project-ask" type="button" data-i18n="adv_btn">Analyser mon idée →</button>
+          <p class="note" data-i18n="adv_note">Conseil : précise à qui tu veux vendre et ce qui te différencie. Évite de partager des données personnelles sensibles.</p>
+        </div>
+
+        <div class="advisor-welcome">
+          <div>
+            <div class="welcome-icon">💡</div>
+            <h2 data-i18n="adv_how_title">Comment ça marche ?</h2>
+            <ol id="adv-how-list"></ol>
+          </div>
+          <div class="disclaimer" data-i18n="adv_disclaimer">Important : les estimations sont indicatives. Vérifie toujours les prix, les autorisations et la demande réelle avant d'investir.</div>
+        </div>
+      </div>
+
+      <div id="project-answer" class="project-answer" aria-live="polite"></div>
+
+      <div class="ideas-section">
+        <p class="kicker" data-i18n="ideas_kicker">Besoin d'inspiration ?</p>
+        <h2 style="margin-top:0" data-i18n="ideas_title">6 idées de projets à explorer</h2>
+        <p class="lead" data-i18n="ideas_lead">Choisis une carte pour remplir automatiquement le conseiller et obtenir un plan structuré.</p>
+        <div class="project-ideas" id="ideas-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET EXAMPLE -->
+  <section class="page" id="example" aria-label="Exemple de marché">
+    <div class="wrap">
+      <p class="kicker" data-i18n="ex_kicker">Exemple interactif</p>
+      <h1 data-i18n="ex_title">Un marchand de fruits et légumes</h1>
+      <p class="lead" data-i18n="ex_lead">Imagine un vendeur qui connaît son stock et ses prix en temps réel (en DH/kg). Parcours l'étal, calcule une facture ou recherche un produit dans les deux langues.</p>
+
+      <h2 data-i18n="ex_veg">Légumes</h2>
+      <div class="prod-grid" id="veg-grid"></div>
+
+      <h2 data-i18n="ex_fruit">Fruits</h2>
+      <div class="prod-grid" id="fruit-grid"></div>
+
+      <h2 data-i18n="ex_bill_title">Calculer la facture</h2>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_prod">Produit</th>
+                <th data-i18n="th_price">Prix au kg</th>
+                <th data-i18n="th_qty">Quantité (kg)</th>
+              </tr>
+            </thead>
+            <tbody id="bill-body"></tbody>
+          </table>
+        </div>
+        <div class="btns">
+          <button class="btn teal" id="calc" type="button" data-i18n="btn_calc">Calculer le total</button>
+          <button class="btn" id="reset-bill" type="button" data-i18n="btn_reset">Réinitialiser</button>
+        </div>
+        <div class="receipt-box" id="receipt-box" aria-live="polite"></div>
+      </div>
+
+      <h2 data-i18n="ex_ask_title">Poser une question</h2>
+      <div class="panel">
+        <div class="inline">
+          <input type="search" id="prod" aria-label="Nom du produit">
+          <button class="btn solid" id="ask" type="button" data-i18n="btn_ask">Demander</button>
+        </div>
+        <p class="answer" id="ans" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong id="footer-brand">Guide de l'IA</strong>
+  <p data-i18n="footer_sub">Apprenez, testez et vérifiez toujours.</p>
+</footer>
+
+<script>
+  /* =========================
+     State & Translations
+  ========================= */
+  let currentLang = localStorage.getItem("ai_guide_lang") || "fr";
+  let currentTheme = localStorage.getItem("ai_guide_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  let lastAnalyzedIdea = null;
+
+  const i18n = {
+    fr: {
+      brand: "Guide de l'IA",
+      nav_home: "Accueil",
+      nav_history: "Histoire",
+      nav_use: "Conseiller de projet",
+      nav_example: "Exemple",
+      home_kicker: "Une introduction pratique à l'intelligence artificielle",
+      home_title: "Comprendre l'IA et l'utiliser avec efficacité",
+      home_lead: "L'intelligence artificielle (IA) vise à créer des systèmes capables d'apprendre à partir de données pour comprendre, raisonner ou générer du contenu utile au quotidien. Ce guide rassemble ses grandes étapes, un conseiller de projet interactif et un exemple concret.",
+      home_cta1: "Lancer le conseiller de projet",
+      home_cta2: "Tester l'exemple du marché",
+      svg_in: "Entrées",
+      svg_hid: "Couche cachée",
+      svg_out: "Sorties",
+      card1_title: "Définition",
+      card1_desc: "Des systèmes qui repèrent des régularités dans les données pour classer, prédire ou générer du contenu nouveau.",
+      card2_title: "Origines",
+      card2_desc: "Né de la logique et des mathématiques, le domaine s'est accéléré grâce aux données massives et au calcul moderne.",
+      card3_title: "Objectif",
+      card3_desc: "Savoir ce que fait l'outil, connaître ses limites, et l'utiliser pour gagner du temps tout en vérifiant les résultats.",
+      hist_kicker: "De l'idée aux grands modèles",
+      hist_title: "Histoire de l'intelligence artificielle",
+      hist_lead: "Le domaine n'a pas progressé en ligne droite : il a alterné périodes d'enthousiasme et « hivers de l'IA » avant l'essor du deep learning et des modèles multimodaux.",
+      adv_kicker: "Ton idée mérite un vrai plan",
+      adv_title: "Assistant : construisons ton projet ensemble",
+      adv_lead: "Décris ton idée même si elle est encore simple. Le conseiller génère une première feuille de route claire : clients cibles, offre, coûts, risques et premiers tests.",
+      adv_bot_name: "Conseiller de projet",
+      adv_bot_sub: "Assistant d'orientation local",
+      adv_status: "● Prêt",
+      adv_lbl_idea: "Quelle idée de projet veux-tu lancer ?",
+      adv_ph_idea: "Exemple : Je veux ouvrir un salon de coiffure moderne dans mon quartier…",
+      adv_lbl_budget: "Budget approximatif (facultatif)",
+      adv_ph_budget: "Ex. : 20 000 DH",
+      adv_lbl_place: "Ville / quartier (facultatif)",
+      adv_ph_place: "Ex. : Marrakech, Guéliz…",
+      adv_btn: "Analyser mon idée →",
+      adv_note: "Conseil : précise à qui tu veux vendre et ce qui te différencie. Évite de partager des données personnelles sensibles.",
+      adv_how_title: "Comment ça marche ?",
+      adv_how_steps: [
+        "Tu décris ton idée et tes moyens.",
+        "Le conseiller identifie les clients et besoins clés.",
+        "Il propose un plan de démarrage, les coûts et 5 risques.",
+        "Tu peux préciser ton idée pour affiner les conseils."
+      ],
+      adv_disclaimer: "Important : les estimations sont indicatives. Vérifie toujours les prix, les autorisations et la demande réelle avant d'investir.",
+      ideas_kicker: "Besoin d'inspiration ?",
+      ideas_title: "6 idées de projets à explorer",
+      ideas_lead: "Choisis une carte pour remplir automatiquement le conseiller et obtenir un plan structuré.",
+      idea_btn: "Étudier cette idée",
+      ex_kicker: "Exemple interactif",
+      ex_title: "Un marchand de fruits et légumes",
+      ex_lead: "Imagine un vendeur qui connaît son stock et ses prix en temps réel (en DH/kg). Parcours l'étal, calcule une facture ou recherche un produit dans les deux langues.",
+      ex_veg: "Légumes",
+      ex_fruit: "Fruits",
+      ex_bill_title: "Calculer la facture",
+      th_prod: "Produit",
+      th_price: "Prix au kg",
+      th_qty: "Quantité (kg)",
+      btn_calc: "Calculer le total",
+      btn_reset: "Réinitialiser",
+      ex_ask_title: "Poser une question",
+      ph_search: "Exemple : tomate, avocat, طماطم…",
+      btn_ask: "Demander",
+      footer_sub: "Apprenez, testez et vérifiez toujours.",
+      unavail: "Indisponible",
+      dh_kg: "DH/kg",
+      dh: "DH",
+      err_idea: "✍️ Écris d'abord une idée de projet, même toute simple.",
+      receipt_title: "Détail de la facture",
+      receipt_total: "Total à payer :",
+      receipt_empty: "Ajoute au moins une quantité supérieure à 0 kg.",
+      ask_empty: "Saisis le nom d'un produit à rechercher.",
+      ask_notfound: "Désolé, ce produit n'est pas disponible sur l'étal.",
+      ask_off: "est actuellement indisponible.",
+      ask_price: "coûte"
+    },
+    ar: {
+      brand: "دليل الذكاء الاصطناعي",
+      nav_home: "الرئيسية",
+      nav_history: "التاريخ",
+      nav_use: "مستشار المشاريع",
+      nav_example: "مثال تطبيقي",
+      home_kicker: "مقدمة عملية ومبسطة حول الذكاء الاصطناعي",
+      home_title: "فهم الذكاء الاصطناعي واستعماله بفعالية",
+      home_lead: "الذكاء الاصطناعي هو مجال في المعلوميات يهدف إلى بناء أنظمة قادرة على التعلم من البيانات لفهم المعلومات أو التحليل أو إنتاج محتوى مفيد. يجمع هذا الدليل أهم محطاته التاريخية، ومستشار مشاريع تفاعلي، ومثالاً عملياً.",
+      home_cta1: "ابدأ مع مستشار المشاريع",
+      home_cta2: "جرّب مثال السوق",
+      svg_in: "المدخلات",
+      svg_hid: "طبقة خفية",
+      svg_out: "المخرجات",
+      card1_title: "التعريف",
+      card1_desc: "أنظمة تتعرف على الأنماط داخل البيانات لتصنيفها أو التنبؤ بها أو توليد محتوى جديد.",
+      card2_title: "النشأة",
+      card2_desc: "انطلق من المنطق والرياضيات وتطور بسرعة بفضل توفر البيانات الضخمة وقوة الحوسبة الحديثة.",
+      card3_title: "الهدف",
+      card3_desc: "معرفة كيف تعمل الأداة وما هي حدودها، واستخدامها لربح الوقت مع التحقق دائماً من النتائج.",
+      hist_kicker: "من الفكرة إلى النماذج الكبرى",
+      hist_title: "تاريخ الذكاء الاصطناعي",
+      hist_lead: "لم يتقدم هذا المجال في خط مستقيم، بل عرف فترات من الحماس تلتها «شتاءات الذكاء الاصطناعي» قبل أن ينطلق التعلم العميق والنماذج متعددة الوسائط.",
+      adv_kicker: "فكرتك تستحق خطة واضحة",
+      adv_title: "المساعد: لنبنِ مشروعك معاً",
+      adv_lead: "اشرح فكرتك حتى لو كانت بسيطة، وسيقترح عليك المستشار خطة أولية تشمل الزبناء المستهدفين، العرض، المصاريف، المخاطر وأول خطوات الاختبار.",
+      adv_bot_name: "مستشار المشاريع",
+      adv_bot_sub: "مساعد توجيه محلي وسريع",
+      adv_status: "● جاهز",
+      adv_lbl_idea: "ما هي فكرة المشروع التي ترغب في إطلاقها؟",
+      adv_ph_idea: "مثال: أريد فتح صالون حلاقة عصري في الحي…",
+      adv_lbl_budget: "الميزانية التقريبية (اختياري)",
+      adv_ph_budget: "مثال: 20,000 درهم",
+      adv_lbl_place: "المدينة / الحي (اختياري)",
+      adv_ph_place: "مثال: مراكش، كليز…",
+      adv_btn: "تحليل فكرتي ←",
+      adv_note: "نصيحة: حدد لمن تريد أن تبيع وما الذي يميز مشروعك. لا تشارك معلومات شخصية حساسة.",
+      adv_how_title: "كيف يعمل المستشار؟",
+      adv_how_steps: [
+        "تكتب فكرة مشروعك والميزانية المتوفرة.",
+        "يحدد المستشار الزبناء والاحتياجات الأساسية.",
+        "يقترح خطوات الانطلاق، المصاريف، و5 مخاطر محتملة.",
+        "يمكنك تعديل التفاصيل للحصول على نصائح أدق."
+      ],
+      adv_disclaimer: "مهم: هذه التوجيهات أولية وإرشادية. تحقق دائماً من الأسعار والتراخيص والطلب الحقيقي في منطقتك قبل الاستثمار.",
+      ideas_kicker: "تحتاج إلى إلهام؟",
+      ideas_title: "6 أفكار مشاريع للاستكشاف",
+      ideas_lead: "اختر أي فكرة لملء الاستمارة تلقائياً والحصول على تحليل أولي منظم.",
+      idea_btn: "دراسة هذه الفكرة",
+      ex_kicker: "مثال تفاعلي",
+      ex_title: "بائع الخضر والفواكه",
+      ex_lead: "تخيل بائعاً يعرف مخزونه وأسعاره بالدرهم للكيلوغرام. تصفح المنتجات، احسب الفاتورة، أو ابحث عن أي منتج باللغتين العربية والفرنسية.",
+      ex_veg: "الخضر",
+      ex_fruit: "الفواكه",
+      ex_bill_title: "حساب الفاتورة",
+      th_prod: "المنتج",
+      th_price: "السعر للكيلو",
+      th_qty: "الكمية (كغ)",
+      btn_calc: "احسب المجموع",
+      btn_reset: "إعادة الضبط",
+      ex_ask_title: "اطرح سؤالاً",
+      ph_search: "مثال: طماطم، أفوكادو، tomate…",
+      btn_ask: "ابحث",
+      footer_sub: "تعلّم، جرّب، وتحقق دائماً.",
+      unavail: "غير متوفر",
+      dh_kg: "درهم/كغ",
+      dh: "درهم",
+      err_idea: "✍️ اكتب فكرة المشروع أولاً، حتى لو كانت بسيطة.",
+      receipt_title: "تفاصيل الفاتورة",
+      receipt_total: "المجموع الواجب أداؤه:",
+      receipt_empty: "أضف كمية واحدة على الأقل أكبر من 0 كغ.",
+      ask_empty: "اكتب اسم المنتج الذي تبحث عنه.",
+      ask_notfound: "عذراً، هذا المنتج غير موجود حالياً.",
+      ask_off: "غير متوفر حالياً.",
+      ask_price: "سعره"
+    }
+  };
+
+  /* =========================
+     Timeline Data (FR / AR)
+  ========================= */
+  const timelineData = [
+    { y: "1943", fr: "Warren McCulloch et Walter Pitts proposent un modèle mathématique du neurone, base des réseaux de neurones.", ar: "اقترح وارن ماكولوك ووالتر بيتس نموذجاً رياضياً للخلية العصبية، وهو الأساس الأول للشبكات العصبية." },
+    { y: "1950", fr: "Alan Turing publie « Computing Machinery and Intelligence » et imagine le célèbre test de Turing.", ar: "نشر آلان تورينغ مقاله الشهير واقترح اختبار تورينغ لقياس قدرة الآلة على المحاكاة الذكية." },
+    { y: "1956", fr: "La conférence de Dartmouth (États-Unis) donne naissance au terme « intelligence artificielle ».", ar: "شهد مؤتمر دارتموث ولادة مصطلح «الذكاء الاصطناعي» رسمياً كمجال علمي مستقل." },
+    { y: "1958", fr: "Frank Rosenblatt crée le perceptron, un premier réseau capable d'apprendre à partir d'exemples.", ar: "ابتكر فرانك روزنبلات «البيرسبترون»، أول شبكة قادرة على التعلم من الأمثلة البسيطة." },
+    { y: "1986", fr: "La rétropropagation du gradient relance les réseaux de neurones avec Geoffrey Hinton et ses collègues.", ar: "أعادت خوارزمية الانتشار العكسي الروح للشبكات العصبية بفضل جيفري هينتون وزملائه." },
+    { y: "2012", fr: "AlexNet remporte ImageNet avec une large avance : l'ère du deep learning moderne commence.", ar: "فاز نموذج AlexNet بمسابقة ImageNet بفارق كبير، لتبدأ حقبة التعلم العميق الحديث." },
+    { y: "2017", fr: "L'article « Attention Is All You Need » présente l'architecture Transformer, socle des grands modèles de langage.", ar: "قدمت ورقة «Attention Is All You Need» بنية المحوّل (Transformer) التي تقوم عليها النماذج اللغوية الحالية." },
+    { y: "2020–2026", fr: "Les modèles génératifs multimodaux traitent texte, image, audio et code, et les agents autonomes apparaissent.", ar: "تطورت النماذج التوليدية متعددة الوسائط لتحليل النصوص والصور والصوت والبرمجة، مع ظهور الوكلاء الأذكياء." }
+  ];
+
+  /* =========================
+     6 Project Ideas (FR / AR)
+  ========================= */
+  const ideaCardsData = [
+    {
+      emoji: "💈",
+      img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85",
+      fr: { title: "Salon de coiffure", desc: "Coiffure hommes/femmes, soins, réservation et fidélisation des clients.", prompt: "Je veux ouvrir un salon de coiffure moderne. Aide-moi à étudier la clientèle, le local, le matériel, les prix et le marketing." },
+      ar: { title: "صالون حلاقة", desc: "حلاقة وعناية بالشعر، حجز بالمواعيد وبرنامج وفاء للزبناء.", prompt: "أريد فتح صالون حلاقة عصري. ساعدني في دراسة الزبناء، المحل، المعدات، الأسعار والتسويق." }
+    },
+    {
+      emoji: "🥪",
+      img: "https://images.unsplash.com/photo-1568901346375-23c9450c58f1?auto=format&fit=crop&w=900&q=85",
+      fr: { title: "Snack ou petit restaurant", desc: "Carte courte, produits frais, livraison rapide et spécialité marquante.", prompt: "Je veux lancer un snack ou un petit restaurant. Aide-moi à définir le concept, le menu, les coûts et la clientèle." },
+      ar: { title: "سناك أو مطعم صغير", desc: "قائمة قصيرة، مكونات طازجة، توصيل سريع وتخصص واضح.", prompt: "أريد إطلاق سناك أو مطعم صغير. ساعدني في اختيار المفهوم، القائمة، التكاليف والزبناء." }
+    },
+    {
+      emoji: "👕",
+      img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85",
+      fr: { title: "Boutique de vêtements", desc: "Niche claire, vente en magasin ou en ligne et gestion maîtrisée du stock.", prompt: "Je veux créer une boutique de vêtements. Aide-moi à définir la niche, les fournisseurs, le stock et la vente en ligne." },
+      ar: { title: "متجر ملابس", desc: "تخصص واضح، بيع في المحل أو عبر الإنترنت، وتدبير ذكي للمخزون.", prompt: "أريد إنشاء متجر ملابس. ساعدني في تحديد التخصص، الموردين، المخزون والبيع عبر الإنترنت." }
+    },
+    {
+      emoji: "📚",
+      img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85",
+      fr: { title: "Soutien scolaire", desc: "Cours individuels ou en petits groupes, en présentiel ou à distance.", prompt: "Je veux lancer un service de soutien scolaire. Aide-moi à choisir les matières, les niveaux, les tarifs et trouver mes premiers élèves." },
+      ar: { title: "دروس الدعم المدرسي", desc: "حصص فردية أو في مجموعات صغيرة، حضورياً أو عن بُعد.", prompt: "أريد إطلاق خدمة الدعم المدرسي. ساعدني في اختيار المواد، المستويات، الأثمنة وجلب أول التلاميذ." }
+    },
+    {
+      emoji: "🧼",
+      img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=85",
+      fr: { title: "Nettoyage à domicile", desc: "Prestations pour maisons, bureaux et commerces avec forfaits transparents.", prompt: "Je veux créer un service de nettoyage à domicile et pour bureaux. Aide-moi à organiser les offres, le matériel et les prix." },
+      ar: { title: "خدمات التنظيف", desc: "خدمات تنظيف للمنازل والمكاتب والمحلات مع باقات واضحة.", prompt: "أريد إنشاء خدمة تنظيف للمنازل والمكاتب. ساعدني في تنظيم العروض، المعدات، والأسعار." }
+    },
+    {
+      emoji: "💻",
+      img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
+      fr: { title: "Services numériques", desc: "Sites vitrines, visuels et gestion des réseaux sociaux pour PME locales.", prompt: "Je veux lancer une activité de services numériques pour commerces. Aide-moi à définir mes offres, tarifs et trouver des clients." },
+      ar: { title: "خدمات رقمية", desc: "إنشاء مواقع بسيطة، تصاميم وإدارة صفحات التواصل للمتاجر المحلية.", prompt: "أريد إطلاق نشاط للخدمات الرقمية للمتاجر والمقاولات الصغرى. ساعدني في تحديد الخدمات والأثمنة وجلب العملاء." }
+    }
+  ];
+
+  /* =========================
+     Market Products (FR / AR)
+  ========================= */
+  const products = [
+    { fr: "Tomate", ar: "طماطم", e: "🍅", p: 10, t: "veg" },
+    { fr: "Pomme de terre", ar: "بطاطس", e: "🥔", p: 5, t: "veg" },
+    { fr: "Oignon", ar: "بصل", e: "🧅", p: 5, t: "veg" },
+    { fr: "Carotte", ar: "جزر", e: "🥕", p: 4, t: "veg" },
+    { fr: "Concombre", ar: "خيار", e: "🥒", p: 6, t: "veg" },
+    { fr: "Poivron", ar: "فلفل", e: "🫑", p: 12, t: "veg" },
+    { fr: "Aubergine", ar: "باذنجان", e: "🍆", p: 7, t: "veg" },
+    { fr: "Maïs", ar: "ذرة", e: "🌽", p: 6, t: "veg" },
+    { fr: "Laitue", ar: "خس", e: "🥬", p: 6, t: "veg" },
+    { fr: "Épinards", ar: "سبانخ", e: "🌿", p: 8, t: "veg" },
+    { fr: "Haricots verts", ar: "لوبيا خضراء", e: "🫛", p: 14, t: "veg" },
+    { fr: "Orange", ar: "برتقال", e: "🍊", p: 6, t: "fruit" },
+    { fr: "Banane", ar: "موز", e: "🍌", p: 12, t: "fruit" },
+    { fr: "Pomme", ar: "تفاح", e: "🍎", p: 14, t: "fruit" },
+    { fr: "Fraise", ar: "فراولة", e: "🍓", p: 25, t: "fruit" },
+    { fr: "Pastèque", ar: "بطيخ أحمر", e: "🍉", p: 4, t: "fruit" },
+    { fr: "Raisin", ar: "عنب", e: "🍇", p: 15, t: "fruit" },
+    { fr: "Pêche", ar: "خوخ", e: "🍑", p: 12, t: "fruit" },
+    { fr: "Citron", ar: "ليمون", e: "🍋", p: 8, t: "fruit" },
+    { fr: "Avocat", ar: "أفوكادو", e: "🥑", p: 25, t: "fruit", off: true }
+  ];
+
+  /* =========================
+     Helpers
+  ========================= */
+  const escapeHtml = v => String(v).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  const normalize = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+  /* =========================
+     Render Functions
+  ========================= */
+  function renderTimeline() {
+    const container = document.getElementById("timeline-container");
+    container.innerHTML = timelineData.map(item => `
+      <div class="tl">
+        <b>${item.y}</b>
+        <p>${escapeHtml(item[currentLang])}</p>
+      </div>
+    `).join("");
+  }
+
+  function renderIdeas() {
+    const t = i18n[currentLang];
+    const grid = document.getElementById("ideas-grid");
+    grid.innerHTML = ideaCardsData.map((item, idx) => `
+      <article class="idea-card">
+        <div class="idea-img-wrap">
+          <img class="idea-photo" src="${item.img}" alt="${escapeHtml(item[currentLang].title)}" loading="lazy"
+               onerror="this.style.opacity='0.15'">
+          <span class="idea-emoji-badge" aria-hidden="true">${item.emoji}</span>
+        </div>
+        <div class="idea-content">
+          <h3>${escapeHtml(item[currentLang].title)}</h3>
+          <p>${escapeHtml(item[currentLang].desc)}</p>
+          <button class="idea-use" type="button" data-idx="${idx}">${escapeHtml(t.idea_btn)}</button>
+        </div>
+      </article>
+    `).join("");
+
+    grid.querySelectorAll(".idea-use").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idea = ideaCardsData[Number(btn.dataset.idx)][currentLang].prompt;
+        document.getElementById("project-idea").value = idea;
+        runAdvisor();
+      });
+    });
+  }
+
+  function renderMarket() {
+    const t = i18n[currentLang];
+    const makeCard = p => `
+      <div class="prod${p.off ? " off" : ""}">
+        ${p.off ? `<span class="out-badge">${escapeHtml(t.unavail)}</span>` : ""}
+        <div class="prod-visual ${p.t === "veg" ? "veg-bg" : "fruit-bg"}" aria-hidden="true">${p.e}</div>
+        <h3>${escapeHtml(p[currentLang])}</h3>
+        <div class="pr">${p.off ? escapeHtml(t.unavail) : `${p.p} ${escapeHtml(t.dh_kg)}`}</div>
+      </div>
+    `;
+    document.getElementById("veg-grid").innerHTML = products.filter(p => p.t === "veg").map(makeCard).join("");
+    document.getElementById("fruit-grid").innerHTML = products.filter(p => p.t === "fruit").map(makeCard).join("");
+
+    // Preserve previously entered quantities when switching language
+    const savedQty = {};
+    document.querySelectorAll("#bill-body input").forEach(inp => {
+      savedQty[inp.dataset.i] = inp.value;
+    });
+
+    document.getElementById("bill-body").innerHTML = products.map((p, i) => `
+      <tr>
+        <td>${p.e} <strong>${escapeHtml(p[currentLang])}</strong></td>
+        <td>${p.off ? escapeHtml(t.unavail) : `${p.p} ${escapeHtml(t.dh)}`}</td>
+        <td>
+          <input type="number" min="0" step="0.5" value="${savedQty[i] || 0}" data-i="${i}"
+                 ${p.off ? "disabled" : ""} aria-label="${escapeHtml(p[currentLang])}" style="max-width:110px">
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  /* =========================
+     Smart Bilingual Advisor
+  ========================= */
+  function buildProjectAdvice(rawIdea, budget, place) {
+    const idea = rawIdea.toLowerCase();
+    const isAr = currentLang === "ar";
+
+    const isSalon = /coiff|coiffeur|salon|حلاق|حلاقة|صالون/.test(idea);
+    const isFood = /snack|restaurant|resto|مطعم|مأكول|سناك/.test(idea);
+    const isClothes = /vêtement|vetement|clothing|boutique|ملابس|ملبوس/.test(idea);
+    const isStudy = /soutien|cours|école|ecole|formation|دروس|دعم|تعليم/.test(idea);
+    const isCleaning = /nettoyage|ménage|menage|cleaning|تنظيف/.test(idea);
+    const isDigital = /numérique|numerique|digital|site web|réseaux|تصميم|مواقع|رقمي/.test(idea);
+
+    const data = isAr ? {
+      tag: "تحليل أولي للفكرة",
+      title: "خطة أولية لمشروعك",
+      lblIdea: "الفكرة:",
+      lblPlace: "المكان:",
+      lblBudget: "الميزانية:",
+      notSet: "غير محدد",
+      h1: "1. الزبناء المستهدفون",
+      h2: "2. تطوير العرض والخدمات",
+      h3: "3. المصاريف الأساسية",
+      h4: "4. خمس مخاطر محتملة",
+      h5: "5. خطوات عملية للانطلاق",
+      h6: "6. كيف تختبر الفكرة قبل الاستثمار؟",
+      customers: "الأشخاص الذين لديهم الحاجة التي يحلها مشروعك، خصوصاً القريبين من مكان النشاط.",
+      offers: [
+        "ابدأ بـ 2 إلى 4 خدمات أو منتجات أساسية بدل التشتت في تشكيلة كبيرة.",
+        "قدم عرضاً افتتاحياً واضحاً أو باقة تجريبية لجذب أول الزبناء.",
+        "اجمع آراء الزبناء الأوائل وحسّن التجربة باستمرار."
+      ],
+      costs: [
+        "الكراء أو مكان العمل والتجهيزات الضرورية",
+        "المواد الأولية أو السلع والتغليف",
+        "التسويق، النقل والفواتير الشهرية",
+        "احتياط مالي لتغطية الأشهر الأولى"
+      ],
+      risks: [
+        "اختيار موقع أو فئة زبناء لا يوجد لديها طلب كافٍ.",
+        "صرف الميزانية كاملة قبل اختبار الفكرة في الواقع.",
+        "عدم حساب المصاريف الشهرية أو تسعير المنتجات بدون هامش ربح كافٍ.",
+        "ضعف التسويق أو جودة تجربة الزبون.",
+        "تأخر أو إغفال التراخيص وشروط السلامة القانونية."
+      ],
+      steps: [
+        "راقب 5 منافسين: الأسعار، الخدمات، نقاط القوة وشكاوى الزبناء.",
+        "تحدث مع 15 زبوناً محتملاً حول حاجتهم والسعر الذي يقبلونه.",
+        "احسب نقطة التعادل الشهرية (كم مبيعة تحتاج لتغطية مصاريفك).",
+        "ابدأ بتجربة مصغّرة قبل الالتزام بتكاليف كبيرة.",
+        "انشر صوراً واضحة، فعّل صفحة محلية واعتمد على توصيات الزبناء."
+      ],
+      tests: [
+        "اعرض الخدمة أو المنتج على نطاق صغير قبل شراء مخزون كبير.",
+        "قارن عرضك مع 3 منافسين مباشرين.",
+        "تأكد من أن الزبون مستعد فعلاً للدفع وليس فقط للإعجاب بالفكرة."
+      ]
+    } : {
+      tag: "Analyse initiale de l'idée",
+      title: "Feuille de route pour ton projet",
+      lblIdea: "Idée :",
+      lblPlace: "Lieu :",
+      lblBudget: "Budget :",
+      notSet: "Non précisé",
+      h1: "1. Clients cibles",
+      h2: "2. Idées pour structurer l'offre",
+      h3: "3. Coûts à étudier",
+      h4: "4. Cinq risques à surveiller",
+      h5: "5. Premières étapes concrètes",
+      h6: "6. Tester l'idée avant d'investir",
+      customers: "Les personnes concernées par le besoin que tu résous, en priorité autour de ta zone d'activité.",
+      offers: [
+        "Commence avec 2 à 4 offres phares plutôt qu'un catalogue trop large.",
+        "Propose une offre de lancement simple pour attirer tes premiers clients.",
+        "Recueille les retours dès le début pour ajuster la qualité et les prix."
+      ],
+      costs: [
+        "Loyer / espace de travail et équipement de base",
+        "Matières premières, stock initial et emballages",
+        "Communication locale, transport et charges mensuelles",
+        "Trésorerie de sécurité pour les premiers mois"
+      ],
+      risks: [
+        "Choisir un emplacement ou une cible sans demande réelle suffisante.",
+        "Dépenser tout son budget avant d'avoir testé l'offre sur le terrain.",
+        "Oublier des charges fixes ou fixer des prix sans marge suffisante.",
+        "Négliger le marketing local ou l'expérience client.",
+        "Sous-estimer les autorisations et règles d'hygiène/conformité."
+      ],
+      steps: [
+        "Observer 5 concurrents locaux : tarifs, services et avis négatifs.",
+        "Interroger 15 clients potentiels sur leurs besoins et leur budget.",
+        "Calculer le seuil de rentabilité mensuel (point mort).",
+        "Lancer une version pilote à petite échelle.",
+        "Soigner les visuels, la fiche locale et le bouche-à-oreille."
+      ],
+      tests: [
+        "Tester la vente sur un petit lot ou par précommande.",
+        "Comparer clairement ta valeur ajoutée avec 3 concurrents.",
+        "Vérifier l'intention réelle d'achat, pas seulement les encouragements."
+      ]
+    };
+
+    if (isSalon) {
+      data.customers = isAr ? "الرجال أو النساء أو فئة محددة حسب الحي والقدرة الشرائية ونوع الخدمات." : "Hommes, femmes ou segment précis selon le quartier, l'âge et le pouvoir d'achat.";
+      data.offers = isAr
+        ? ["ابدأ بالخدمات الأكثر طلباً: القص، التصفيف، العناية أو اللحية.", "وفر الحجز بالمواعيد، النظافة العالية، وبرنامج ولاء.", "تميز بسرعة الخدمة أو أسلوب عناية خاص."]
+        : ["Mise sur les prestations les plus demandées : coupe, soin, barbe ou coiffage.", "Propose la prise de rendez-vous, une hygiène irréprochable et une carte de fidélité.", "Différencie-toi par la ponctualité ou une spécialité claire."];
+      data.costs = isAr
+        ? ["كراء المحل والضمان والديكور", "الكراسي، المرايا، وأدوات التعقيم", "المواد الاستهلاكية والماء والكهرباء", "الأجور والتسويق والتراخيص"]
+        : ["Loyer, caution et aménagement du local", "Fauteuils, miroirs, outillage et matériel de stérilisation", "Consommables, serviettes, eau et électricité", "Salaires éventuels, communication et autorisations"];
+    } else if (isFood) {
+      data.customers = isAr ? "السكان، الموظفون، الطلبة والمارة قرب الموقع خاصة في أوقات الذروة." : "Résidents, employés, étudiants et passants autour du point de vente aux heures de pointe.";
+      data.offers = isAr
+        ? ["ابدأ بقائمة قصيرة متقنة يسهل الحفاظ على جودتها.", "احسب تكلفة كل وجبة وحدد سعراً يضمن هامش ربح واضحاً.", "اهتم بسرعة الخدمة، النظافة والتغليف."]
+        : ["Démarre avec une carte courte et maîtrisée pour garantir une qualité constante.", "Calcule le coût matière de chaque plat pour fixer une marge saine.", "Soigne la propreté, la rapidité et l'emballage à emporter."];
+      data.costs = isAr
+        ? ["المحل وتجهيزات المطبخ والتهوية", "المواد الغذائية والتغليف والتخزين", "الغاز، الكهرباء، الماء والأجور", "شروط السلامة الصحية والتوصيل"]
+        : ["Local, équipement de cuisine et extraction", "Ingrédients, emballages et stockage", "Gaz, électricité, eau et personnel", "Normes d'hygiène et logistique de livraison"];
+    } else if (isClothes) {
+      data.customers = isAr ? "فئة محددة حسب السن، الذوق والميزانية وليس جميع الناس في البداية." : "Une niche claire selon l'âge, le style et le budget plutôt que le grand public dès le début.";
+      data.offers = isAr
+        ? ["اختر تخصصاً واضحاً مثل الملابس اليومية أو الرياضية.", "اختبر الطلب بكمية صغيرة قبل شراء مخزون كبير.", "استعمل صوراً حقيقية وسياسة استبدال واضحة."]
+        : ["Choisis une niche identifiable (quotidien, sport, enfants, etc.).", "Teste la demande avec de petites quantités ou en précommande.", "Publie des photos réelles avec une politique d'échange claire."];
+      data.costs = isAr
+        ? ["شراء الدفعة الأولى والشحن", "التصوير، التغليف والتخزين", "المحل أو منصة البيع الإلكتروني", "الإعلانات والاحتياط المالي"]
+        : ["Premier stock et frais d'acheminement", "Shooting photo, packaging et stockage", "Boutique physique ou site e-commerce", "Publicité ciblée et trésorerie de roulement"];
+    } else if (isStudy) {
+      data.customers = isAr ? "التلاميذ والطلبة وأولياء الأمور مع تحديد المستوى والمواد بدقة." : "Élèves, étudiants et parents, en précisant les niveaux et matières enseignées.";
+      data.offers = isAr
+        ? ["ركز على مادة أو مستويين تتقنهما جيداً.", "نظم مجموعات صغيرة مع حصص تجريبية وتتبع منتظم.", "قدم ملخصات وتمارين وتواصل مع أولياء الأمور."]
+        : ["Concentre-toi sur 1 ou 2 matières/niveaux que tu maîtrises parfaitement.", "Propose des petits groupes avec un suivi régulier et une séance découverte.", "Fournis des fiches de révision et un bilan aux parents."];
+      data.costs = isAr
+        ? ["مكان مناسب أو منصة تدريس عن بعد", "سبورة ووسائل تعليمية وطباعة", "الإنترنت والتنقل والإشهار"]
+        : ["Salle adaptée ou outil de visioconférence", "Tableau, supports pédagogiques et impressions", "Connexion internet, déplacements et communication"];
+    } else if (isCleaning) {
+      data.customers = isAr ? "الأسر والمكاتب والمحلات الصغيرة في نطاق جغرافي قريب." : "Foyers, bureaux et petits commerces dans un rayon géographique proche.";
+      data.offers = isAr
+        ? ["اعرض باقات واضحة: تنظيف عادي، عميق، أو بعد الأشغال.", "حدد الأثمنة حسب المساحة ونوع الخدمة.", "اطلب تقييمات وتوصيات من الزبناء الأوائل."]
+        : ["Définis des forfaits clairs : courant, en profondeur ou fin de chantier.", "Tarife selon la surface et la fréquence d'intervention.", "Demande des avis et recommandations à tes premiers clients."];
+      data.costs = isAr
+        ? ["معدات ومواد التنظيف ووسائل الحماية", "التنقل بين الزبناء", "الأجور والتسويق"]
+        : ["Matériel, produits d'entretien et protection", "Frais de déplacement entre interventions", "Main-d'œuvre éventuelle et communication"];
+    } else if (isDigital) {
+      data.customers = isAr ? "التجار والحرفيون والمقاولات الصغيرة الذين يحتاجون إلى حضور رقمي." : "Commerçants, artisans et PME qui souhaitent renforcer leur présence en ligne.";
+      data.offers = isAr
+        ? ["ابدأ بخدمة واحدة واضحة مثل المواقع البسيطة أو إدارة الصفحات.", "أنشئ 2 إلى 3 نماذج أعمال لإثبات الجودة.", "حدد عدد المنشورات والتعديلات ومدة التسليم بوضوح."]
+        : ["Commence par un service précis (site vitrine ou gestion de réseaux sociaux).", "Prépare 2 à 3 exemples de réalisations (portfolio) pour rassurer.", "Précise les livrables, délais et nombre de révisions dans chaque forfait."];
+      data.costs = isAr
+        ? ["حاسوب وإنترنت وأدوات/اشتراكات عمل", "التطوير المستمر وبناء نماذج الأعمال", "الإعلانات والتواصل مع العملاء"]
+        : ["Ordinateur, internet et abonnements logiciels", "Formation continue et création du portfolio", "Prospection et communication"];
+    }
+
+    const list = arr => "<ul>" + arr.map(x => `<li>${escapeHtml(x)}</li>`).join("") + "</ul>";
+
+    return `
+      <span class="answer-tag">${escapeHtml(data.tag)}</span>
+      <h2>${escapeHtml(data.title)}</h2>
+      <p><strong>${escapeHtml(data.lblIdea)}</strong> ${escapeHtml(rawIdea)}</p>
+      <div class="answer-meta">
+        <span class="meta-pill">📍 ${escapeHtml(data.lblPlace)} ${escapeHtml(place || data.notSet)}</span>
+        <span class="meta-pill">💰 ${escapeHtml(data.lblBudget)} ${escapeHtml(budget || data.notSet)}</span>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-box"><h3>${escapeHtml(data.h1)}</h3><p>${escapeHtml(data.customers)}</p></div>
+        <div class="answer-box"><h3>${escapeHtml(data.h2)}</h3>${list(data.offers)}</div>
+        <div class="answer-box"><h3>${escapeHtml(data.h3)}</h3>${list(data.costs)}</div>
+        <div class="answer-box"><h3>${escapeHtml(data.h4)}</h3>${list(data.risks)}</div>
+        <div class="answer-box"><h3>${escapeHtml(data.h5)}</h3>${list(data.steps)}</div>
+        <div class="answer-box"><h3>${escapeHtml(data.h6)}</h3>${list(data.tests)}</div>
+      </div>
+    `;
+  }
+
+  function runAdvisor() {
+    const t = i18n[currentLang];
+    const idea = document.getElementById("project-idea").value.trim();
+    const out = document.getElementById("project-answer");
+    if (!idea) {
+      out.innerHTML = `<p>${escapeHtml(t.err_idea)}</p>`;
+      out.classList.add("visible");
+      document.getElementById("project-idea").focus();
+      return;
+    }
+    const budget = document.getElementById("project-budget").value.trim();
+    const place = document.getElementById("project-place").value.trim();
+    lastAnalyzedIdea = { idea, budget, place };
+    out.innerHTML = buildProjectAdvice(idea, budget, place);
+    out.classList.add("visible");
+    out.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* =========================
+     Apply Language & Theme
+  ========================= */
+  function applyLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem("ai_guide_lang", lang);
+    const t = i18n[lang];
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("btn-fr").classList.toggle("active", lang === "fr");
+    document.getElementById("btn-ar").classList.toggle("active", lang === "ar");
+
+    document.getElementById("brand-text").textContent = t.brand;
+    document.getElementById("footer-brand").textContent = t.brand;
+    document.getElementById("svg-in").textContent = t.svg_in;
+    document.getElementById("svg-hid").textContent = t.svg_hid;
+    document.getElementById("svg-out").textContent = t.svg_out;
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key]) el.textContent = t[key];
+    });
+
+    document.getElementById("project-idea").placeholder = t.adv_ph_idea;
+    document.getElementById("project-budget").placeholder = t.adv_ph_budget;
+    document.getElementById("project-place").placeholder = t.adv_ph_place;
+    document.getElementById("prod").placeholder = t.ph_search;
+
+    document.getElementById("adv-how-list").innerHTML = t.adv_how_steps.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+
+    renderTimeline();
+    renderIdeas();
+    renderMarket();
+
+    if (lastAnalyzedIdea && document.getElementById("project-answer").classList.contains("visible")) {
+      document.getElementById("project-answer").innerHTML = buildProjectAdvice(
+        lastAnalyzedIdea.idea,
+        lastAnalyzedIdea.budget,
+        lastAnalyzedIdea.place
+      );
+    }
+
+    updateDocumentTitle();
+  }
+
+  function applyTheme(theme) {
+    currentTheme = theme;
+    localStorage.setItem("ai_guide_theme", theme);
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️" : "🌙";
+  }
+
+  /* =========================
+     Router
+  ========================= */
+  const pages = ["home", "history", "use", "example"];
+  function updateDocumentTitle() {
+    let id = location.hash.slice(1);
+    if (!pages.includes(id)) id = "home";
+    const t = i18n[currentLang];
+    const link = document.querySelector(`nav a[href="#${id}"]`);
+    document.title = (id === "home" ? "" : `${link.textContent} — `) + t.brand;
+  }
+
+  function route() {
+    let id = location.hash.slice(1);
+    if (!pages.includes(id)) id = "home";
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+    document.querySelectorAll("nav a").forEach(a =>
+      a.getAttribute("href") === `#${id}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")
+    );
+    window.scrollTo({ top: 0 });
+    updateDocumentTitle();
+  }
+
+  /* =========================
+     Event Listeners
+  ========================= */
+  addEventListener("hashchange", route);
+
+  document.getElementById("btn-fr").addEventListener("click", () => applyLanguage("fr"));
+  document.getElementById("btn-ar").addEventListener("click", () => applyLanguage("ar"));
+  document.getElementById("theme-toggle").addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
+  document.getElementById("project-ask").addEventListener("click", runAdvisor);
+
+  // Market Bill Calculation
+  document.getElementById("calc").addEventListener("click", () => {
+    const t = i18n[currentLang];
+    const box = document.getElementById("receipt-box");
+    let total = 0;
+    const lines = [];
+
+    document.querySelectorAll("#bill-body input").forEach(inp => {
+      const p = products[Number(inp.dataset.i)];
+      if (!p || p.off) return;
+      const qty = Math.max(0, Number(inp.value) || 0);
+      if (qty > 0) {
+        const sub = qty * p.p;
+        total += sub;
+        lines.push(`<li>${p.e} ${escapeHtml(p[currentLang])} (${qty} kg) — <strong>${sub.toFixed(2)} ${escapeHtml(t.dh)}</strong></li>`);
+      }
+    });
+
+    if (!lines.length) {
+      box.innerHTML = `<p style="color:var(--muted);font-weight:600">${escapeHtml(t.receipt_empty)}</p>`;
+    } else {
+      box.innerHTML = `
+        <strong>🧾 ${escapeHtml(t.receipt_title)}</strong>
+        <ul class="receipt-list">${lines.join("")}</ul>
+        <div class="receipt-total">${escapeHtml(t.receipt_total)} ${total.toFixed(2)} ${escapeHtml(t.dh)}</div>
+      `;
+    }
+    box.classList.add("show");
+  });
+
+  document.getElementById("reset-bill").addEventListener("click", () => {
+    document.querySelectorAll("#bill-body input:not(:disabled)").forEach(inp => inp.value = "0");
+    const box = document.getElementById("receipt-box");
+    box.innerHTML = "";
+    box.classList.remove("show");
+  });
+
+  // Bilingual Search / Ask
+  function runSearch() {
+    const t = i18n[currentLang];
+    const q = normalize(document.getElementById("prod").value);
+    const ans = document.getElementById("ans");
+    if (!q) { ans.textContent = t.ask_empty; return; }
+    const match = products.find(p => normalize(p.fr).includes(q) || normalize(p.ar).includes(q));
+    if (!match) { ans.textContent = t.ask_notfound; return; }
+    ans.textContent = match.off
+      ? `${match.e} ${match[currentLang]} ${t.ask_off}`
+      : `${match.e} ${match[currentLang]} ${t.ask_price} ${match.p} ${t.dh_kg}.`;
+  }
+
+  document.getElementById("ask").addEventListener("click", runSearch);
+  document.getElementById("prod").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); runSearch(); }
+  });
+
+  /* =========================
+     Initialize App
+  ========================= */
+  applyTheme(currentTheme);
+  applyLanguage(currentLang);
+  route();
+</script>
+</body>
+</html>
